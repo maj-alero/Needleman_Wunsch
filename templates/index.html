@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NW Aligner — Global DNA Sequence Alignment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-brackets">[</span>NW<span class="logo-brackets">]</span>
+      </div>
+      <div class="header-text">
+        <h1>Global Sequence Aligner</h1>
+        <p class="subtitle">Needleman-Wunsch Algorithm · DNA</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── INPUT PANEL ─────────────────────────────────────── -->
+    <section class="panel input-panel">
+      <div class="panel-label">INPUT SEQUENCES</div>
+
+      <div class="seq-inputs">
+        <div class="seq-field">
+          <label for="seq1">
+            <span class="seq-tag seq-tag-1">SEQ 1</span>
+          </label>
+          <textarea id="seq1" placeholder="Enter DNA sequence… e.g. GCATGCG" spellcheck="false" autocomplete="off"></textarea>
+          <div class="seq-len" id="len1">0 bp</div>
+        </div>
+
+        <div class="swap-btn-wrap">
+          <button id="swapBtn" title="Swap sequences">⇅</button>
+        </div>
+
+        <div class="seq-field">
+          <label for="seq2">
+            <span class="seq-tag seq-tag-2">SEQ 2</span>
+          </label>
+          <textarea id="seq2" placeholder="Enter DNA sequence… e.g. GATTACA" spellcheck="false" autocomplete="off"></textarea>
+          <div class="seq-len" id="len2">0 bp</div>
+        </div>
+      </div>
+
+      <!-- Scoring params -->
+      <div class="scoring-row">
+        <div class="score-param">
+          <label>Match</label>
+          <input type="number" id="match" value="2" />
+        </div>
+        <div class="score-param">
+          <label>Mismatch</label>
+          <input type="number" id="mismatch" value="-1" />
+        </div>
+        <div class="score-param">
+          <label>Gap</label>
+          <input type="number" id="gap" value="-2" />
+        </div>
+        <button id="alignBtn" class="align-btn">
+          <span class="btn-text">RUN ALIGNMENT</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="example-row">
+        <span class="example-label">Examples:</span>
+        <button class="example-btn" data-s1="GCATGCG" data-s2="GATTACA">Classic NW</button>
+        <button class="example-btn" data-s1="AGCTTAGCTA" data-s2="AGCTAGCTA">Near-identical</button>
+        <button class="example-btn" data-s1="ATCGATCG" data-s2="TAGCTAGC">Divergent</button>
+      </div>
+
+      <div id="errorBox" class="error-box hidden"></div>
+    </section>
+
+    <!-- ── RESULTS ──────────────────────────────────────────── -->
+    <section class="panel result-panel hidden" id="resultPanel">
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-block">
+          <div class="stat-value" id="statScore">—</div>
+          <div class="stat-label">Alignment Score</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-block">
+          <div class="stat-value accent-green" id="statIdentity">—</div>
+          <div class="stat-label">% Identity</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-block">
+          <div class="stat-value" id="statLength">—</div>
+          <div class="stat-label">Alignment Length</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-block">
+          <div class="stat-value accent-green" id="statMatches">—</div>
+          <div class="stat-label">Matches</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-block">
+          <div class="stat-value accent-red" id="statMismatches">—</div>
+          <div class="stat-label">Mismatches</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-block">
+          <div class="stat-value accent-yellow" id="statGaps">—</div>
+          <div class="stat-label">Gaps</div>
+        </div>
+      </div>
+
+      <!-- Aligned sequences display -->
+      <div class="panel-label">ALIGNMENT RESULT</div>
+      <div class="alignment-display" id="alignmentDisplay"></div>
+
+      <!-- Score matrix -->
+      <div class="panel-label matrix-label">
+        SCORE MATRIX
+        <span class="matrix-note">(traceback path highlighted)</span>
+      </div>
+      <div class="matrix-scroll">
+        <div id="matrixContainer"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="footer-sep">·</span>
+    <span>Needleman-Wunsch Global Alignment</span>
+    <span class="footer-sep">·</span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
